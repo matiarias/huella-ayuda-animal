@@ -21,6 +21,7 @@
 - Mantener fotografía e información estructurada; la urgencia usa coral sólo como estado, no como decoración.
 - Conservar los estados: `draft`, `pending`, `published`, `rejected`, `closed`, `suspended`.
 - Validar datos de entrada en servidor y cliente; no confiar en valores del navegador.
+- Para cambios visuales, consultar `.agents/skills/frontend-design/SKILL.md`: mantener una dirección visual deliberada, jerarquía clara y texto funcional. Revisar en móvil y escritorio antes de cerrar el trabajo.
 
 ## Flujo de trabajo
 
@@ -28,3 +29,4 @@
 - Preservar el sistema visual y los componentes existentes; evitar dependencias nuevas si no aportan valor claro.
 - Al finalizar cambios, ejecutar build, TypeScript y lint. Agregar pruebas al incorporar lógica de dominio o persistencia.
 - `CLAUDE.md` importa este archivo: actualizar siempre este archivo, no duplicar instrucciones.
+- Las skills locales del repositorio viven en `.agents/skills/`; `skills-lock.json` registra su procedencia. No modificar una skill instalada salvo una actualización explícita.

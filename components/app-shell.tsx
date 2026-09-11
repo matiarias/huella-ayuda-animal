@@ -12,7 +12,7 @@ const nav = [
   { href: "/mis-casos", label: "Mis casos", icon: UserRound },
 ];
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ children, hideMobileNav = false }: { children: React.ReactNode; hideMobileNav?: boolean }) {
   const pathname = usePathname();
   return <div className="min-h-screen bg-background text-foreground">
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-xl">
@@ -27,12 +27,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Button asChild variant="ghost" size="icon" className="ml-1 rounded-full"><Link href="/moderacion" aria-label="Moderación"><ShieldCheck /></Link></Button>
         </nav>
         <Button asChild className="hidden rounded-full sm:inline-flex"><Link href="/publicar"><Plus />Publicar un caso</Link></Button>
-        <Button asChild variant="ghost" size="icon" className="rounded-full md:hidden"><Link href="/registro" aria-label="Crear cuenta"><UserRound /></Link></Button>
+        <Button asChild variant="ghost" className="rounded-full px-3 md:hidden"><Link href="/registro"><UserRound />Ingresar</Link></Button>
       </div>
     </header>
     {children}
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/96 px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden" aria-label="Navegación principal móvil">
-      <div className="mx-auto grid max-w-md grid-cols-3">{nav.map((item) => { const active = pathname === item.href; return <Link key={item.href} href={item.href} className={cn("flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold", active ? "text-primary" : "text-muted-foreground")}><item.icon className="size-5" />{item.label}</Link>; })}</div>
-    </nav>
+    {!hideMobileNav ? <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/96 px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden" aria-label="Navegación principal móvil">
+      <div className="mx-auto grid max-w-md grid-cols-3">{nav.map((item) => { const active = pathname === item.href; const isPublish = item.href === "/publicar"; return <Link key={item.href} href={item.href} className={cn("flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold", active ? "text-primary" : "text-muted-foreground", isPublish && "text-primary")}><span className={cn("grid size-7 place-items-center rounded-full", isPublish && "bg-primary text-primary-foreground shadow-sm")}><item.icon className="size-4" /></span>{item.label}</Link>; })}</div>
+    </nav> : null}
   </div>;
 }
