@@ -1,0 +1,21 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Check, CircleAlert, Eye, MessageSquareText, ShieldCheck, X } from "lucide-react";
+import { toast } from "sonner";
+import { AppShell } from "@/components/app-shell";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+
+const queue = [
+  { id: 1, title: "Medicación para Felipe", author: "Martín S.", location: "Pocito", risk: "Primera publicación", age: "Hace 2 h" },
+  { id: 2, title: "Ayuda para Mora y sus cachorros", author: "Sofía A.", location: "Rawson", risk: "Cambio de alias", age: "Hace 4 h" },
+];
+
+export default function Moderation() {
+  const [selected, setSelected] = useState(queue[0]); const [resolved, setResolved] = useState<number[]>([]); const visible = queue.filter((item) => !resolved.includes(item.id));
+  function resolve(message: string) { setResolved([...resolved, selected.id]); toast.success(message); const next = visible.find((item) => item.id !== selected.id); if (next) setSelected(next); }
+  return <AppShell><main className="mx-auto max-w-6xl px-4 pb-28 pt-8 sm:px-6 sm:pt-10"><div className="mb-8"><Badge variant="secondary"><ShieldCheck />Acceso de moderación</Badge><h1 className="font-display mt-3 text-4xl font-black tracking-[-.045em]">Revisión de publicaciones</h1><p className="mt-2 text-muted-foreground">Priorizá claridad, coherencia y seguridad. Aprobar no certifica el caso.</p></div>{visible.length ? <div className="grid overflow-hidden rounded-[1.6rem] border bg-card shadow-sm lg:grid-cols-[.4fr_.6fr]"><aside className="border-b lg:border-b-0 lg:border-r"><div className="flex items-center justify-between border-b p-4"><p className="font-bold">Pendientes</p><Badge>{visible.length}</Badge></div>{visible.map((item) => <button key={item.id} className={`block w-full border-b p-4 text-left transition ${selected.id === item.id ? "bg-secondary/65" : "hover:bg-muted/60"}`} onClick={() => setSelected(item)}><div className="flex items-start justify-between gap-3"><p className="font-bold">{item.title}</p><span className="whitespace-nowrap text-xs text-muted-foreground">{item.age}</span></div><p className="mt-1 text-sm text-muted-foreground">{item.author} · {item.location}</p><p className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-amber-700"><CircleAlert className="size-3.5" />{item.risk}</p></button>)}</aside><section className="p-5 sm:p-7"><div className="flex items-center justify-between"><div><p className="text-sm font-bold text-primary">{selected.risk}</p><h2 className="font-display mt-1 text-2xl font-black">{selected.title}</h2></div><Button asChild variant="outline" size="icon" className="rounded-full"><Link href="/casos/lola-necesita-una-cirugia" aria-label="Abrir vista previa"><Eye /></Link></Button></div><div className="mt-6 grid gap-3 sm:grid-cols-2">{[["Publicó", selected.author], ["Zona", `${selected.location}, San Juan`], ["Contacto", "Email y teléfono confirmados"], ["Destino", "Alias y titular informados"]].map(([label, value]) => <div key={label} className="rounded-xl bg-muted/65 p-4"><p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{label}</p><p className="mt-1 font-semibold">{value}</p></div>)}</div><div className="mt-6"><p className="mb-2 text-sm font-bold">Observación para el publicador</p><Textarea rows={4} placeholder="Explicá qué necesita corregir..." /></div><div className="mt-6 flex flex-wrap gap-2"><Button className="rounded-full" onClick={() => resolve("Caso aprobado") }><Check />Aprobar</Button><Button variant="outline" className="rounded-full" onClick={() => resolve("Correcciones solicitadas")}><MessageSquareText />Pedir cambios</Button><Button variant="ghost" className="rounded-full text-destructive" onClick={() => resolve("Caso rechazado")}><X />Rechazar</Button></div></section></div> : <div className="rounded-[1.6rem] border border-dashed p-12 text-center"><span className="mx-auto grid size-16 place-items-center rounded-full bg-secondary text-primary"><Check className="size-8" /></span><h2 className="font-display mt-5 text-2xl font-black">No quedan publicaciones pendientes</h2><p className="mt-2 text-muted-foreground">La cola está al día.</p></div>}</main></AppShell>;
+}
