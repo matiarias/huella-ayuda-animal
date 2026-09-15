@@ -37,7 +37,7 @@ No existe integración con Mercado Pago y no se muestran montos recaudados. Las 
 
 ## Skills locales
 
-Las instrucciones reutilizables para agentes viven en `.agents/skills/` y se versionan junto con el proyecto. La primera incorporada es `frontend-design`, de Anthropic, y se usa para revisar o modificar UI: requiere una dirección visual intencional, jerarquía legible, copy funcional y control en móvil y escritorio.
+Las instrucciones reutilizables para agentes viven en `.agents/skills/` y se versionan junto con el proyecto. `frontend-design`, de Anthropic, se usa para revisar o modificar UI: requiere una dirección visual intencional, jerarquía legible, copy funcional y control en móvil y escritorio. `vercel-react-best-practices`, de Vercel Labs, guía los cambios de React/Next.js: estado consistente, persistencia local tolerante a fallos, límites de cliente mínimos y optimizaciones sólo cuando estén justificadas.
 
 La procedencia y versión instalada quedan registradas en `skills-lock.json`. Las reglas del producto continúan centralizadas en `AGENTS.md`; `CLAUDE.md` las importa, sin duplicarlas.
 

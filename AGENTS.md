@@ -22,6 +22,7 @@
 - Conservar los estados: `draft`, `pending`, `published`, `rejected`, `closed`, `suspended`.
 - Validar datos de entrada en servidor y cliente; no confiar en valores del navegador.
 - Para cambios visuales, consultar `.agents/skills/frontend-design/SKILL.md`: mantener una dirección visual deliberada, jerarquía clara y texto funcional. Revisar en móvil y escritorio antes de cerrar el trabajo.
+- Al escribir, revisar o refactorizar React/Next.js, consultar `.agents/skills/vercel-react-best-practices/SKILL.md`: priorizar estado seguro, límites client mínimos y `localStorage` versionado y tolerante a fallos; no introducir optimizaciones sin evidencia.
 
 ## Flujo de trabajo
 
