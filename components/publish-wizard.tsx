@@ -13,6 +13,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { currency } from "@/lib/cases";
+import { savePrototypeCase } from "@/lib/prototype-session";
+import { usePrototypeSession } from "@/hooks/use-prototype-session";
 
 type Draft = { title: string; animal: string; species: string; category: string; urgency: string; location: string; story: string; goal: string; alias: string; holder: string; consent: boolean };
 const initial: Draft = { title: "", animal: "", species: "Perro", category: "Veterinaria", urgency: "Alta", location: "Capital", story: "", goal: "", alias: "", holder: "", consent: false };
@@ -45,11 +47,15 @@ function removeSavedDraft() {
 
 export function PublishWizard() {
   const [step, setStep] = useState(0); const [draft, setDraft] = useState(initial); const [submitted, setSubmitted] = useState(false); const [verified, setVerified] = useState(false);
+  const session = usePrototypeSession();
   useEffect(() => { const timer = window.setTimeout(() => { const savedDraft = readSavedDraft(); if (savedDraft) setDraft(savedDraft); }, 0); return () => window.clearTimeout(timer); }, []);
   function update<K extends keyof Draft>(key: K, value: Draft[K]) { setDraft((current) => ({ ...current, [key]: value })); }
   function save() { try { localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft)); toast.success("Borrador guardado"); } catch { toast.error("No pudimos guardar el borrador en este dispositivo"); } }
   function next(event?: FormEvent) { event?.preventDefault(); save(); setStep((value) => Math.min(3, value + 1)); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function submit() { if (!verified) { toast.info("Confirmá tu teléfono antes de enviar"); return; } setSubmitted(true); removeSavedDraft(); }
+  function submit() { if (!verified) { toast.info("Confirmá tu teléfono antes de enviar"); return; } savePrototypeCase(draft.title); setSubmitted(true); removeSavedDraft(); }
+
+  if (session === undefined) return <AppShell><main className="mx-auto grid min-h-[75vh] max-w-xl place-items-center px-4 pb-28"><p className="text-muted-foreground">Preparando tu publicación…</p></main></AppShell>;
+  if (!session) return <AppShell><main className="mx-auto grid min-h-[75vh] max-w-xl place-items-center px-4 pb-28"><div className="rounded-[1.75rem] border bg-card p-7 text-center shadow-sm"><p className="text-sm font-bold text-primary">Antes de publicar</p><h1 className="font-display mt-2 text-3xl font-black tracking-[-.04em]">Ingresá para guardar y seguir tu caso.</h1><p className="mt-3 leading-relaxed text-muted-foreground">En este prototipo, el acceso se guarda sólo en este dispositivo.</p><Button asChild className="mt-6 rounded-full"><Link href="/registro?continuar=/publicar">Ingresar o crear cuenta</Link></Button></div></main></AppShell>;
 
   if (submitted) return <AppShell><main className="mx-auto grid min-h-[75vh] max-w-xl place-items-center px-4 pb-28"><div className="text-center"><span className="mx-auto grid size-20 place-items-center rounded-full bg-secondary text-primary"><CheckCircle2 className="size-10" /></span><p className="mt-6 text-sm font-bold uppercase tracking-[.1em] text-primary">Publicación enviada</p><h1 className="font-display mt-2 text-4xl font-black tracking-[-.045em]">Ya está en revisión.</h1><p className="mx-auto mt-4 max-w-md leading-relaxed text-muted-foreground">Esta es tu primera publicación. Revisaremos que la información sea clara antes de hacerla visible.</p><div className="mt-7 flex justify-center gap-3"><Button asChild variant="outline" className="rounded-full"><Link href="/mis-casos">Ver mis casos</Link></Button><Button asChild className="rounded-full"><Link href="/">Volver a Ayudar</Link></Button></div></div></main></AppShell>;
 

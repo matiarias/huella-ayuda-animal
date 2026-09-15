@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-El repositorio contiene el prototipo navegable de la Tanda 1 con datos ficticios, rutas públicas, formulario con borrador local, dashboard y moderación. Las acciones de registro, OTP, publicación y revisión son simuladas deliberadamente hasta configurar los servicios externos.
+El repositorio contiene el prototipo navegable de la Tanda 1 con datos ficticios, rutas públicas, formulario con borrador local, dashboard y moderación. Para permitir pruebas de recorrido, el acceso y la publicación usan datos locales versionados en el navegador: no crean cuentas reales ni envían datos fuera del dispositivo. Google, email/contraseña, OTP, publicación y revisión reales siguen simulados hasta configurar los servicios externos.
 
 ## Siguiente vertical: persistencia y autenticación
 
@@ -32,4 +32,3 @@ El prototipo no incluye ni necesita secretos para ejecutarse.
 - Cambios de alias vuelven a revisión.
 - Moderadores utilizan MFA.
 - Términos, privacidad y consentimiento de publicación disponibles.
-

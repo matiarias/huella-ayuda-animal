@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HeartHandshake, Home, Plus, ShieldCheck, UserRound } from "lucide-react";
+import { HeartHandshake, Home, Plus, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -24,10 +24,8 @@ export function AppShell({ children, hideMobileNav = false }: { children: React.
         </Link>
         <nav className="hidden items-center gap-1 md:flex md:justify-self-center" aria-label="Navegación principal">
           {nav.map((item) => { const active = pathname === item.href; return <Button key={item.href} asChild variant={active ? "secondary" : "ghost"} className="rounded-full"><Link href={item.href}><item.icon />{item.label}</Link></Button>; })}
-          <Button asChild variant="ghost" size="icon" className="ml-1 rounded-full"><Link href="/moderacion" aria-label="Moderación"><ShieldCheck /></Link></Button>
         </nav>
-        <Button asChild variant="ghost" className="rounded-full px-3 md:hidden"><Link href="/registro"><UserRound />Ingresar</Link></Button>
-        <span className="hidden md:block" aria-hidden="true" />
+        <Button asChild variant="ghost" className="rounded-full px-3"><Link href="/registro"><UserRound />Ingresar</Link></Button>
       </div>
     </header>
     {children}
