@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { CaseCard } from "@/components/case-card";
@@ -20,6 +19,6 @@ export default function Home() {
     <section className="mb-8"><div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/8 px-3 py-1.5 text-sm font-bold text-primary"><Sparkles className="size-4" />Casos activos en San Juan</div><h1 className="font-display max-w-4xl text-4xl font-black leading-[.96] tracking-[-.055em] sm:text-5xl lg:text-6xl">Una ayuda concreta puede cambiar su historia.</h1><p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Conocé casos reales, entendé qué necesitan y ayudá directamente a quien está a cargo.</p></section>
     <div className="mb-7 flex flex-wrap gap-2" aria-label="Filtrar casos">{filters.map((item) => <Button key={item} variant={filter === item ? "default" : "outline"} className="h-10 rounded-full px-4" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
     <section id="casos" aria-live="polite">{filter === "Todos" && featured ? <CaseCard item={featured} featured /> : null}<div className={filter === "Todos" ? "mt-6 grid gap-5 md:grid-cols-2" : "grid gap-5 md:grid-cols-2 lg:grid-cols-3"}>{(filter === "Todos" ? rest : filtered).map((item) => <CaseCard key={item.slug} item={item} />)}</div>{filtered.length === 0 ? <div className="rounded-[1.5rem] border border-dashed p-10 text-center"><h2 className="font-display text-xl font-extrabold">No encontramos casos con esos filtros</h2><p className="mt-2 text-muted-foreground">Probá con otra categoría.</p><Button className="mt-5 rounded-full" onClick={() => setFilter("Todos")}>Ver todos</Button></div> : null}</section>
-    <aside className="mt-10 rounded-[1.75rem] bg-ink px-6 py-7 text-white sm:flex sm:items-center sm:justify-between sm:px-8"><div><p className="text-sm font-bold text-white/65">Hay un animal que necesita ayuda</p><h2 className="font-display mt-1 text-2xl font-black tracking-tight">Publicá su caso en pocos minutos.</h2></div><Button asChild className="mt-5 rounded-full bg-white text-ink hover:bg-white/90 sm:mt-0"><Link href="/publicar">Comenzar publicación</Link></Button></aside>
+    <aside className="mt-10 rounded-[1.75rem] bg-ink px-6 py-7 text-white sm:flex sm:items-center sm:justify-between sm:px-8"><div><p className="text-sm font-bold text-white/65">Hay un animal que necesita ayuda</p><h2 className="font-display mt-1 text-2xl font-black tracking-tight">Publicá su caso en pocos minutos.</h2></div><Button asChild className="mt-5 rounded-full bg-white text-ink hover:bg-white/90 sm:mt-0"><a href="/publicar">Comenzar publicación</a></Button></aside>
   </main></AppShell>;
 }

@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 import Image from "next/image";
-import Link from "next/link";
 import { ChevronLeft, CircleAlert, Copy, Flag, MapPin, Share2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
@@ -20,7 +20,7 @@ export function CaseDetail({ item }: { item: AidCase }) {
     if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(window.location.href); toast.success("Enlace copiado"); }
   }
   return <AppShell hideMobileNav><main className="mx-auto max-w-6xl px-4 pb-24 pt-5 sm:px-6 sm:pt-8">
-    <div className="mb-5 flex items-center justify-between"><Button asChild variant="ghost" className="-ml-3 rounded-full"><Link href="/"><ChevronLeft />Volver a casos</Link></Button><Button variant="outline" size="icon" className="rounded-full" onClick={share} aria-label="Compartir caso"><Share2 /></Button></div>
+    <div className="mb-5 flex items-center justify-between"><Button asChild variant="ghost" className="-ml-3 rounded-full"><a href="/"><ChevronLeft />Volver a casos</a></Button><Button variant="outline" size="icon" className="rounded-full" onClick={share} aria-label="Compartir caso"><Share2 /></Button></div>
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(340px,.82fr)] lg:items-start">
       <div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted"><Image src={item.image} alt={`${item.animal} descansando a salvo`} fill priority sizes="(max-width: 1024px) 100vw, 62vw" className="object-cover" /></div>
